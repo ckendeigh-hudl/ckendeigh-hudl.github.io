@@ -3,50 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Design Team Pairings · Oct / Nov</title>
-  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2615.png">
+  <title>Design Team Pairings · December</title>
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2744.png">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:          #F9FAFB;
-      --surface:     #FFFFFF;
-      --border:      #EDF0F2;
-      --text:        #232A31;
-      --muted:       #4E5D6C;
-      --track:       #EDF0F2;
+      --bg:          #EAF4FC;
+      --bg2:         #F8FBFF;
+      --surface:     rgba(255,255,255,.88);
+      --border:      #CFE3F5;
+      --text:        #15293D;
+      --muted:       #4E6A85;
+      --track:       #DCEAF6;
       --c1:          #0A93F5;
-      --c2:          #38434F;
+      --c2:          #1B4F8A;
+      --hl:          #0A93F5;
+      --hl-bg:       rgba(10,147,245,.10);
       --ov:          #FF6300;
       --ov-bg:       rgba(255,99,0,.10);
       --ov-border:   rgba(255,99,0,.45);
-      --shadow:      0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05);
-      --shadow-hi:   0 0 0 3px rgba(255,99,0,.2), 0 4px 16px rgba(255,99,0,.15);
+      --shadow:      0 2px 10px rgba(27,79,138,.10), 0 1px 2px rgba(27,79,138,.06);
+      --shadow-hi:   0 0 0 3px rgba(10,147,245,.22), 0 6px 20px rgba(10,147,245,.22);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg:       #101417;
-        --surface:  #191F24;
-        --border:   #232A31;
-        --text:     #F9FAFB;
-        --muted:    #4E5D6C;
-        --track:    #232A31;
-        --shadow:   0 1px 3px rgba(0,0,0,.4);
-        --shadow-hi:0 0 0 3px rgba(255,99,0,.25), 0 4px 16px rgba(255,99,0,.2);
+        --bg:       #0A1522;
+        --bg2:      #12263B;
+        --surface:  rgba(22,42,64,.88);
+        --border:   #24405C;
+        --text:     #EAF4FC;
+        --muted:    #8FB0CC;
+        --track:    #24405C;
+        --c2:       #5D9BD6;
+        --shadow:   0 2px 12px rgba(0,0,0,.35);
+        --shadow-hi:0 0 0 3px rgba(10,147,245,.35), 0 6px 20px rgba(10,147,245,.3);
       }
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
-      background: var(--bg);
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%) fixed;
       color: var(--text);
       min-height: 100vh;
+      position: relative;
       padding: 32px 24px 60px;
     }
 
     .page-header { max-width: 960px; margin: 0 auto 28px; }
-    .page-title { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 4px; }
+    .page-header, .finder, .grid, footer { position: relative; z-index: 1; }
+    #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .page-title { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 4px; }
     .page-sub { font-size: 13px; color: var(--muted); }
 
     .legend { display: flex; gap: 18px; margin-top: 14px; flex-wrap: wrap; }
@@ -59,27 +67,27 @@
     .pair-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 7px; }
 
     .pair-btn {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 9px;
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
       padding: 9px 12px; cursor: pointer; text-align: left;
       transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
       line-height: 1; display: flex; flex-direction: column; justify-content: center; height: 54px;
     }
-    .pair-btn:hover { border-color: var(--ov); }
-    .pair-btn.active { border-color: var(--ov); background: var(--ov-bg); box-shadow: 0 0 0 2px rgba(255,99,0,.15); }
+    .pair-btn:hover { border-color: var(--hl); }
+    .pair-btn.active { border-color: var(--hl); background: var(--hl-bg); box-shadow: 0 0 0 2px rgba(10,147,245,.2); }
 
     .pb-name1 { font-size: 12px; font-weight: 600; color: var(--text); display: block; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pb-name2 { font-size: 12px; font-weight: 600; color: var(--text); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pb-name2::before { content: '+ '; color: var(--ov); font-weight: 700; }
+    .pb-name2::before { content: '+ '; color: var(--hl); font-weight: 700; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 10px; max-width: 960px; margin: 0 auto; }
 
     .card {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
       padding: 14px 16px; box-shadow: var(--shadow);
       transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
       scroll-margin-top: 24px; position: relative; cursor: pointer;
     }
-    .card.highlighted { border-color: var(--ov); box-shadow: var(--shadow-hi); }
+    .card.highlighted { border-color: var(--hl); box-shadow: var(--shadow-hi); }
     .card.dimmed { opacity: 0.28; }
 
     .outlook-btn {
@@ -87,10 +95,11 @@
       width: 28px; height: 28px; border-radius: 7px; color: var(--muted);
       text-decoration: none; flex-shrink: 0; transition: background 0.15s, color 0.15s;
     }
-    .outlook-btn:hover { background: rgba(0,120,212,.12); color: #0078d4; }
+    .outlook-btn:hover { background: rgba(10,147,245,.14); color: #0A93F5; }
     .outlook-btn svg { width: 16px; height: 16px; }
 
     .card-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 11px; }
+    .pair-num::after { content: ' \2744'; font-size: 8px; opacity: .55; }
     .pair-num { font-size: 10px; font-weight: 700; color: var(--muted); min-width: 18px; padding-top: 3px; }
     .names { flex: 1; min-width: 0; }
     .name-row { display: flex; align-items: center; gap: 6px; line-height: 1.95; }
@@ -99,7 +108,7 @@
 
     .tz { font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase; flex-shrink: 0; }
     .tz.t1 { background: rgba(10,147,245,.12); color: #0A93F5; }
-    .tz.t2 { background: rgba(56,67,79,.14);   color: #38434F; }
+    .tz.t2 { background: rgba(27,79,138,.14);   color: var(--c2); }
 
     .pill { font-size: 11px; font-weight: 700; color: var(--ov); background: var(--ov-bg); padding: 3px 9px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
 
@@ -124,17 +133,18 @@
   </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <header class="page-header">
-  <h1 class="page-title">&#9749; Design Team Coffee Chats &middot; Oct / Nov</h1>
-  <p class="page-sub">18 pairs &middot; Grab a coffee and catch up! &middot; Orange band = your sweet spot overlap</p>
+  <h1 class="page-title">&#10052;&#65039; Design Team Coffee Chats &middot; December &#9749;</h1>
+  <p class="page-sub">18 pairs &middot; Grab something warm and catch up! &middot; Orange band = your sweet spot overlap &middot; Odd one out: Carly Kendeigh (priority next round) &middot; Times in winter time</p>
   <div class="legend">
     <div class="legend-item">
       <div class="legend-swatch" style="background:#0A93F5;opacity:.7"></div>
       Person 1 (reaches out first &#9749;)
     </div>
     <div class="legend-item">
-      <div class="legend-swatch" style="background:#38434F;opacity:.7"></div>
+      <div class="legend-swatch" style="background:#1B4F8A;opacity:.8"></div>
       Person 2
     </div>
     <div class="legend-item">
@@ -151,39 +161,39 @@
 
 <main class="grid" id="grid"></main>
 
-<footer>Hudl Design &middot; Oct / Nov 2026 &middot; Happy chatting! &#9749;</footer>
+<footer>Hudl Design &middot; December 2026 &middot; Stay warm &amp; happy chatting! &#9749;&#10052;&#65039;</footer>
 
 <script>
-  var S = 360, E = 1380, R = E - S;
+  var S = 360, E = 1440, R = E - S;
   function pct(m)  { return ((m - S) / R * 100).toFixed(2) + '%'; }
   function wPct(a,b){ return ((b - a) / R * 100).toFixed(2) + '%'; }
 
-  var tzOff = {BST:60,GMT:0,ET:-240,EDT:-240,CT:-300,CDT:-300,CEST:120,CET:60,'UTC+3':180};
+  var tzOff = {GMT:0,CET:60,EST:-300,CST:-360,'UTC+3':180};
   function fmtMin(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),ap=h<12?'a':'p',h12=h%12||12;return h12+ap;}
-  function axisFor(tz){var o=tzOff[tz]||0;return[360,480,600,720,840,960,1080,1200,1320].map(function(m){return'<span class="ax">'+fmtMin(m+o)+'</span>';}).join('');}
+  function axisFor(tz){var o=tzOff[tz]||0;return[360,480,600,720,840,960,1080,1200,1320,1440].map(function(m){return'<span class="ax">'+fmtMin(m+o)+'</span>';}).join('');}
 
-  // Oct/Nov 2026 — 18 pairs, sorted A-Z by p1 first name
+  // December 2026 — 18 pairs, sorted A-Z by p1 first name
   // p1 = reaches out first (swapped from last month where possible)
-  // Yanni Xiang on parental leave — no odd one out this round
+  // Carly Kendeigh is the odd one out this round (priority next round)
   var pairs = [
-    { id:1,  p1:{n:"Aakriti Chandra",        tz:"ET",    s:720,  e:1290}, p2:{n:"Jason McKelvey",        tz:"CT",    s:780,  e:1350}, t:["ET: 9:00 AM - 5:30 PM","CT: 8:00 AM - 4:30 PM"] },
-    { id:2,  p1:{n:"Ale Cilea",               tz:"CEST",  s:360,  e:930 }, p2:{n:"Nicole Rosolin",        tz:"CEST",  s:360,  e:930 }, t:["CEST: 8:00 AM - 5:30 PM"] },
-    { id:3,  p1:{n:"Carly Kendeigh",          tz:"CT",    s:720,  e:1260}, p2:{n:"Christina Gibbons",     tz:"ET",    s:720,  e:1260}, t:["CT: 7:00 AM - 4:00 PM","ET: 8:00 AM - 5:00 PM"] },
-    { id:4,  p1:{n:"Charlie Nolan",           tz:"BST",   s:420,  e:990 }, p2:{n:"David Kinoranyi",       tz:"CET",   s:510,  e:1020}, t:["BST: 9:30 AM - 5:30 PM","CET: 9:30 AM - 5:30 PM"] },
-    { id:5,  p1:{n:"Charlotte Bevan",         tz:"BST",   s:420,  e:990 }, p2:{n:"Nermeen Atef",          tz:"UTC+3", s:420,  e:900 }, t:["BST: 8:00 AM - 4:00 PM","UTC+3: 10:00 AM - 6:00 PM"] },
-    { id:6,  p1:{n:"Dana Krueger",            tz:"CT",    s:750,  e:1260}, p2:{n:"Qa'id Jacobs",          tz:"CET",   s:480,  e:960 }, t:["CT: 7:30 AM - 11:00 AM","CET: 1:30 PM - 5:00 PM"] },
-    { id:7,  p1:{n:"Elizabeth Renda",         tz:"ET",    s:720,  e:1290}, p2:{n:"Dan Hassenplug",        tz:"CT",    s:780,  e:1350}, t:["ET: 9:00 AM - 5:30 PM","CT: 8:00 AM - 4:30 PM"] },
-    { id:8,  p1:{n:"Ethan Grove",             tz:"ET",    s:720,  e:1290}, p2:{n:"Holly Nicol",           tz:"BST",   s:480,  e:990 }, t:["ET: 8:00 AM - 12:30 PM","BST: 1:00 PM - 5:30 PM"] },
-    { id:9,  p1:{n:"Hayden Ohmes",            tz:"CT",    s:780,  e:1350}, p2:{n:"Mika Dael",             tz:"CEST",  s:360,  e:930 }, t:["CT: 8:00 AM - 10:30 AM","CEST: 3:00 PM - 5:30 PM"] },
-    { id:10, p1:{n:"James Orbell",            tz:"BST",   s:420,  e:990 }, p2:{n:"Abigail Ramirez-Kumar", tz:"CT",    s:780,  e:1260}, t:["BST: 1:00 PM - 5:30 PM","CT: 8:00 AM - 11:30 AM"] },
-    { id:11, p1:{n:"Kyle Gibbings",           tz:"BST",   s:480,  e:960 }, p2:{n:"Andy Lang",             tz:"BST",   s:420,  e:990 }, t:["BST: 9:00 AM - 5:00 PM"] },
-    { id:12, p1:{n:"Lea Sarris",              tz:"CT",    s:780,  e:1350}, p2:{n:"Amanda Jahn",           tz:"GMT",   s:510,  e:1050}, t:["CT: 8:00 AM - 12:30 PM","GMT: 1:00 PM - 5:30 PM"] },
-    { id:13, p1:{n:"Luis Canton",             tz:"CEST",  s:360,  e:930 }, p2:{n:"Craig Zheng",           tz:"ET",    s:720,  e:1290}, t:["ET: 8:00 AM - 11:30 AM","CEST: 2:00 PM - 5:30 PM"] },
-    { id:14, p1:{n:"Renana Toren",            tz:"BST",   s:420,  e:990 }, p2:{n:"Thomas McClure",        tz:"GMT",   s:540,  e:1020}, t:["BST: 10:00 AM - 5:30 PM","GMT: 9:00 AM - 4:30 PM"] },
-    { id:15, p1:{n:"Rich Vaughan",            tz:"BST",   s:480,  e:1050}, p2:{n:"Sergio Riquelme",       tz:"BST",   s:480,  e:990 }, t:["BST: 9:00 AM - 5:30 PM"] },
-    { id:16, p1:{n:"Richard Malachowski",     tz:"CEST",  s:360,  e:930 }, p2:{n:"Shannon Partlow",       tz:"CT",    s:780,  e:1320}, t:["CT: 8:00 AM - 10:30 AM","CEST: 3:00 PM - 5:30 PM"] },
-    { id:17, p1:{n:"Tim Damitz",              tz:"ET",    s:720,  e:1290}, p2:{n:"Hannah Monk",           tz:"CT",    s:780,  e:1350}, t:["ET: 9:00 AM - 5:30 PM","CT: 8:00 AM - 4:30 PM"] },
-    { id:18, p1:{n:"Vicki Anderson",          tz:"BST",   s:420,  e:990 }, p2:{n:"Elissa Murray",         tz:"ET",    s:780,  e:1260}, t:["BST: 2:00 PM - 5:30 PM","ET: 9:00 AM - 12:30 PM"] }
+    { id:1, p1:{n:"Abigail Ramirez-Kumar", tz:"CST", s:840, e:1320}, p2:{n:"Renana Toren", tz:"GMT", s:480, e:1050}, t:["CST: 8:00 AM - 11:30 AM", "GMT: 2:00 PM - 5:30 PM"] },
+    { id:2, p1:{n:"Amanda Jahn", tz:"GMT", s:510, e:1050}, p2:{n:"Vicki Anderson", tz:"GMT", s:480, e:1050}, t:["GMT: 8:30 AM - 5:30 PM"] },
+    { id:3, p1:{n:"Andy Lang", tz:"GMT", s:480, e:1050}, p2:{n:"Tim Damitz", tz:"EST", s:780, e:1350}, t:["GMT: 1:00 PM - 5:30 PM", "EST: 8:00 AM - 12:30 PM"] },
+    { id:4, p1:{n:"Christina Gibbons", tz:"EST", s:780, e:1320}, p2:{n:"Richard Malachowski", tz:"CET", s:420, e:990}, t:["EST: 8:00 AM - 11:30 AM", "CET: 2:00 PM - 5:30 PM"] },
+    { id:5, p1:{n:"Dan Hassenplug", tz:"CST", s:840, e:1410}, p2:{n:"Hayden Ohmes", tz:"CST", s:840, e:1410}, t:["CST: 8:00 AM - 5:30 PM"] },
+    { id:6, p1:{n:"David Kinoranyi", tz:"CET", s:510, e:1020}, p2:{n:"Ale Cilea", tz:"CET", s:420, e:990}, t:["CET: 9:30 AM - 5:30 PM"] },
+    { id:7, p1:{n:"Elissa Murray", tz:"EST", s:840, e:1320}, p2:{n:"Rich Vaughan", tz:"GMT", s:540, e:1110}, t:["EST: 9:00 AM - 1:30 PM", "GMT: 2:00 PM - 6:30 PM"] },
+    { id:8, p1:{n:"Hannah Monk", tz:"CST", s:840, e:1410}, p2:{n:"James Orbell", tz:"GMT", s:480, e:1050}, t:["CST: 8:00 AM - 11:30 AM", "GMT: 2:00 PM - 5:30 PM"] },
+    { id:9, p1:{n:"Holly Nicol", tz:"GMT", s:540, e:1050}, p2:{n:"Dana Krueger", tz:"CST", s:810, e:1320}, t:["GMT: 1:30 PM - 5:30 PM", "CST: 7:30 AM - 11:30 AM"] },
+    { id:10, p1:{n:"Jason McKelvey", tz:"CST", s:840, e:1410}, p2:{n:"Luis Cantón", tz:"CET", s:420, e:990}, t:["CST: 8:00 AM - 10:30 AM", "CET: 3:00 PM - 5:30 PM"] },
+    { id:11, p1:{n:"Mika Dael", tz:"CET", s:420, e:990}, p2:{n:"Kyle Gibbings", tz:"GMT", s:540, e:1020}, t:["CET: 10:00 AM - 5:30 PM", "GMT: 9:00 AM - 4:30 PM"] },
+    { id:12, p1:{n:"Nermeen Atef", tz:"UTC+3", s:420, e:900}, p2:{n:"Lea Sarris", tz:"CST", s:840, e:1410}, t:["UTC+3: 5:00 PM - 6:00 PM", "CST: 8:00 AM - 9:00 AM"] },
+    { id:13, p1:{n:"Nicole Rosolin", tz:"CET", s:420, e:990}, p2:{n:"Ethan Grove", tz:"EST", s:780, e:1350}, t:["CET: 2:00 PM - 5:30 PM", "EST: 8:00 AM - 11:30 AM"] },
+    { id:14, p1:{n:"Qa'id Jacobs", tz:"CET", s:480, e:960}, p2:{n:"Elizabeth Renda", tz:"EST", s:780, e:1350}, t:["CET: 2:00 PM - 5:00 PM", "EST: 8:00 AM - 11:00 AM"] },
+    { id:15, p1:{n:"Sergio Riquelme", tz:"GMT", s:540, e:1050}, p2:{n:"Craig Zheng", tz:"EST", s:780, e:1350}, t:["GMT: 1:00 PM - 5:30 PM", "EST: 8:00 AM - 12:30 PM"] },
+    { id:16, p1:{n:"Shannon Partlow", tz:"CST", s:840, e:1380}, p2:{n:"Charlotte Bevan", tz:"GMT", s:480, e:1050}, t:["CST: 8:00 AM - 11:30 AM", "GMT: 2:00 PM - 5:30 PM"] },
+    { id:17, p1:{n:"Thomas McClure", tz:"GMT", s:540, e:1020}, p2:{n:"Charlie Nolan", tz:"GMT", s:480, e:1050}, t:["GMT: 9:00 AM - 5:00 PM"] },
+    { id:18, p1:{n:"Yanni Xiang", tz:"CST", s:840, e:1410}, p2:{n:"Aakriti Chandra", tz:"EST", s:780, e:1350}, t:["CST: 8:00 AM - 4:30 PM", "EST: 9:00 AM - 5:30 PM"] }
   ];
 
   var grid     = document.getElementById('grid');
@@ -264,6 +274,30 @@
     grid.appendChild(card);
     cards.push(card);
   });
+
+  // Falling snow
+  (function(){
+    var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,fl=[],N=90;
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+    function size(){W=c.width=innerWidth;H=c.height=innerHeight;}
+    function mk(top){return{x:Math.random()*W,y:top?-10:Math.random()*H,r:1.2+Math.random()*3,v:.4+Math.random()*1.1,d:Math.random()*Math.PI*2,s:.3+Math.random()*.6,f:Math.random()<.18};}
+    size();addEventListener('resize',size);
+    for(var i=0;i<N;i++)fl.push(mk(false));
+    function draw(){
+      x.clearRect(0,0,W,H);
+      fl.forEach(function(p){
+        x.globalAlpha=dark?.8:.9;
+        x.fillStyle=dark?'#FFFFFF':'#FFFFFF';
+        x.strokeStyle=dark?'rgba(255,255,255,.9)':'rgba(10,147,245,.55)';
+        if(p.f){x.lineWidth=1;x.beginPath();for(var k=0;k<3;k++){var a=k*Math.PI/3+p.d;x.moveTo(p.x-Math.cos(a)*p.r*1.8,p.y-Math.sin(a)*p.r*1.8);x.lineTo(p.x+Math.cos(a)*p.r*1.8,p.y+Math.sin(a)*p.r*1.8);}x.stroke();}
+        else{x.shadowColor='rgba(10,147,245,.35)';x.shadowBlur=3;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();x.shadowBlur=0;}
+        if(!still){p.y+=p.v;p.d+=.01;p.x+=Math.sin(p.d)*p.s;if(p.y>H+10){Object.assign(p,mk(true));}if(p.x>W+10)p.x=-10;if(p.x<-10)p.x=W+10;}
+      });
+      if(!still)requestAnimationFrame(draw);
+    }
+    draw();
+  })();
 </script>
 </body>
 </html>
