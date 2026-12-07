@@ -129,6 +129,19 @@
     .tw { display: block; margin-right: 0; }
     .tw::before { content: '\2194 '; color: var(--ov); }
 
+
+    /* Modal card */
+    .modal { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(8,20,36,.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); overflow-y: auto; }
+    .modal[hidden] { display: none; }
+    .modal-inner { position: relative; width: 100%; max-width: 540px; margin: auto; }
+    .modal-inner .card { cursor: default; box-shadow: var(--shadow-hi); background: var(--bg2); }
+    @media (prefers-color-scheme: dark) { .modal-inner .card { background: #14263A; } }
+    .modal-close { position: absolute; top: -14px; right: -6px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; box-shadow: var(--shadow); }
+    .modal-close:hover { border-color: var(--hl); color: var(--hl); }
+    .pair-btn { height: 64px; }
+    .pb-name1 { font-size: 15px; } .pb-name2 { font-size: 15px; }
+    .pair-list { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+
     footer { text-align: center; margin-top: 48px; font-size: 13px; color: var(--muted); opacity: 0.5; }
   </style>
 </head>
@@ -154,11 +167,16 @@
 </header>
 
 <section class="finder">
-  <div class="finder-label">&#9749; Find your coffee chat</div>
+  <div class="finder-label">&#9749; Tap your pairing to see overlap &amp; book a time</div>
   <div class="pair-list" id="pair-list"></div>
 </section>
 
-<main class="grid" id="grid"></main>
+<div id="modal" class="modal" hidden>
+  <div class="modal-inner" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
 
 <footer>Hudl Design &middot; December 2026 &middot; Stay warm &amp; happy chatting! &#9749;&#10052;&#65039;</footer>
 
@@ -195,24 +213,30 @@
     { id:18, p1:{n:"Yanni Xiang", tz:"CST", s:840, e:1410}, p2:{n:"Aakriti Chandra", tz:"EST", s:780, e:1350}, t:["CST: 8:00 AM - 4:30 PM", "EST: 9:00 AM - 5:30 PM"] }
   ];
 
-  var grid     = document.getElementById('grid');
+  var modal    = document.getElementById('modal');
+  var modalBody= document.getElementById('modal-body');
   var pairList = document.getElementById('pair-list');
   var cards    = [];
   var btns     = [];
   var active   = null;
 
-  function selectPair(idx) {
-    if (active === idx) {
-      cards.forEach(function(c){ c.classList.remove('highlighted','dimmed'); });
-      btns.forEach(function(b){ b.classList.remove('active'); });
-      active = null;
-      return;
-    }
-    active = idx;
-    cards.forEach(function(c,i){ c.classList.toggle('highlighted', i===idx); c.classList.toggle('dimmed', i!==idx); });
-    btns.forEach(function(b,i){ b.classList.toggle('active', i===idx); });
-    cards[idx].scrollIntoView({behavior:'smooth',block:'center'});
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    btns.forEach(function(b){ b.classList.remove('active'); });
+    active = null;
   }
+  function selectPair(idx) {
+    active = idx;
+    modalBody.innerHTML = '';
+    modalBody.appendChild(cards[idx]);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    btns.forEach(function(b,i){ b.classList.toggle('active', i===idx); });
+  }
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
 
   pairs.forEach(function(d, idx) {
     var os = Math.max(d.p1.s, d.p2.s);
@@ -269,8 +293,6 @@
       '</div>' +
       '<div class="times">' + d.t.map(function(t){ return '<span class="tw">' + t + '</span>'; }).join('') + '</div>';
 
-    card.addEventListener('click', (function(i){ return function(){ selectPair(i); }; })(idx));
-    grid.appendChild(card);
     cards.push(card);
   });
 
